@@ -1,0 +1,193 @@
+/* ===========================
+   🌊 الأساسيات والخلفية
+   =========================== */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #061a2b, #0b2e4c); /* نفس الخلفية الأصلية */
+  color: white;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* أمواج الخلفية */
+.wave-container {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: -1; /* خلف كل شيء */
+  overflow: hidden;
+}
+
+.wave {
+  position: absolute;
+  width: 200%;
+  height: 25%;
+  left: -50%;
+  background: rgba(255, 255, 255, 0.05);
+  animation: wave 9s infinite linear;
+  border-radius: 40%;
+}
+.wave:nth-child(1) { bottom: 0; animation-duration: 9s; }
+.wave:nth-child(2) { bottom: 50px; opacity: .4; animation-duration: 13s; }
+.wave:nth-child(3) { bottom: 100px; opacity: .2; animation-duration: 17s; }
+
+@keyframes wave {
+  0% { transform: translateX(0) rotate(0); }
+  100% { transform: translateX(-50%) rotate(360deg); }
+}
+
+/* ===========================
+   🧭 Navbar (الشريط العلوي الزجاجي)
+   =========================== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 5%;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: #00d4ff;
+  text-decoration: none;
+  text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+}
+
+.nav-links a {
+  color: #eaf4ff;
+  text-decoration: none;
+  margin-left: 20px;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #00d4ff;
+  text-shadow: 0 0 8px rgba(0, 212, 255, 0.6);
+}
+
+.btn-nav {
+  padding: 8px 18px;
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 20px;
+  background: rgba(255,255,255,0.1);
+}
+.btn-nav:hover {
+  background: rgba(255,255,255,0.2);
+}
+
+/* ===========================
+   📦 الصناديق (Glassmorphism)
+   =========================== */
+/* الصندوق الصغير (للدخول والبحث) */
+.box {
+  width: 100%;
+  max-width: 500px;
+  margin: 50px auto;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  padding: 40px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+  text-align: center;
+}
+
+/* الحاوية العريضة (للنتائج) */
+.wide-container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 40px auto;
+}
+
+/* شبكة البطاقات (Grid System) للنتائج */
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.07);
+  padding: 20px;
+  border-radius: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  transition: transform 0.3s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* العناوين داخل الكروت */
+.glass-card h3 {
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  padding-bottom: 10px;
+  margin-top: 0;
+  color: #00d4ff;
+}
+
+/* ===========================
+   🔘 الأزرار والحقول
+   =========================== */
+input, select {
+  width: 100%;
+  padding: 15px;
+  margin: 10px 0;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  font-size: 16px;
+  box-sizing: border-box; 
+}
+input::placeholder { color: rgba(255,255,255,0.6); }
+
+input:focus, select:focus {
+  outline: none;
+  border-color: #00d4ff;
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(90deg, #009cff, #00c8ff);
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 15px;
+  box-shadow: 0 5px 15px rgba(0, 150, 255, 0.4);
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.02);
+  box-shadow: 0 8px 25px rgba(0, 150, 255, 0.6);
+}
+
+/* ألوان المخاطر */
+.risk-low { border-left: 5px solid #2ecc71; }
+.risk-med { border-left: 5px solid #f1c40f; }
+.risk-high { border-left: 5px solid #e74c3c; }
+
+ul { text-align: left; padding-left: 20px; }
+li { margin-bottom: 5px; color: #ddd; }
